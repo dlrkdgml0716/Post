@@ -1,0 +1,16 @@
+services:
+  oracle:
+    image: container-registry.oracle.com/database/free:latest
+    container_name: crud-board-oracle
+
+    ports:
+      - "127.0.0.1:1521:1521" # 포트 설정
+
+    environment:
+      ORACLE_PWD: ${ORACLE_PWD:?ORACLE_PWD is required}
+
+    volumes:
+      - oracle-data:/opt/oracle/oradata # 컨테이너 삭제 시 테이터 유지
+
+volumes:
+  oracle-data:
